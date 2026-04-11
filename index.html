@@ -1,173 +1,160 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kawili Delivery Tracker</title>
+    <title>Kawili Delivery Tracker - Optimized</title>
     <style>
-        :root {
-            --primary: #d35400;
-            --secondary: #27ae60;
-            --bg: #f8f9fa;
-            --text: #2c3e50;
-        }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        :root { --primary: #d35400; --secondary: #27ae60; --bg: #f8f9fa; --text: #2c3e50; }
+        body { font-family: -apple-system, sans-serif; background-color: var(--bg); margin: 0; padding: 0; }
         
-        /* Header Section */
-        .header { background: var(--primary); color: white; padding: 25px 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-        .header h2 { margin: 0; font-size: 20px; }
-        .header p { margin: 5px 0 0; font-size: 14px; opacity: 0.9; }
-
-        /* Statistics */
-        .stats { background: white; padding: 10px; display: flex; justify-content: space-around; border-bottom: 1px solid #ddd; font-size: 13px; font-weight: bold; }
-
-        /* List Container */
-        .container { padding: 10px; padding-bottom: 50px; }
-
-        /* Delivery Card */
-        .address-card { 
-            background: white; 
-            margin-bottom: 12px; 
-            padding: 12px; 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-        }
-
-        /* When Checked/Done */
-        .address-card.completed { opacity: 0.5; background: #e8f5e9; }
-        .address-card.completed .address-text { text-decoration: line-through; color: #7f8c8d; }
-        .address-card.completed .btn-go { background: #bdc3c7; }
-
-        .sequence-number { background: var(--primary); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; margin-right: 12px; flex-shrink: 0; }
+        .header { background: var(--primary); color: white; padding: 20px 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         
+        /* Map Button Style */
+        .map-banner { background: #2c3e50; color: white; padding: 15px; text-align: center; font-weight: bold; cursor: pointer; display: block; text-decoration: none; margin: 15px; border-radius: 12px; font-size: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .map-banner:active { transform: scale(0.98); }
+
+        .stats { background: white; padding: 12px; display: flex; justify-content: space-around; border-bottom: 1px solid #ddd; font-size: 14px; font-weight: bold; }
+        .container { padding: 10px; padding-bottom: 80px; }
+        
+        .section-header { padding: 15px 5px 5px; font-size: 12px; font-weight: bold; color: #7f8c8d; text-transform: uppercase; border-bottom: 1px solid #ddd; margin-bottom: 10px; }
+        
+        .address-card { background: white; margin-bottom: 12px; padding: 15px; border-radius: 12px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.3s; }
+        .address-card.completed { opacity: 0.4; background: #e8f5e9; }
+        .address-card.completed .address-text { text-decoration: line-through; }
+        
+        .num { background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; margin-right: 12px; flex-shrink: 0; }
         .address-detail { flex-grow: 1; min-width: 0; }
-        .city-tag { font-size: 10px; font-weight: bold; text-transform: uppercase; color: #7f8c8d; }
-        .address-text { font-size: 14px; color: var(--text); margin-top: 2px; word-wrap: break-word; font-weight: 500; }
-
-        /* Buttons */
+        .address-text { font-size: 15px; color: var(--text); font-weight: 500; overflow-wrap: break-word; }
+        
         .action-btns { display: flex; flex-direction: column; gap: 8px; margin-left: 10px; }
-        .btn-go { background: #3498db; color: white; text-decoration: none; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; text-align: center; }
-        .btn-done { background: white; border: 1.5px solid var(--secondary); color: var(--secondary); padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .btn-go { background: #3498db; color: white; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-size: 12px; font-weight: bold; text-align: center; }
+        .btn-done { background: white; border: 1.5px solid var(--secondary); color: var(--secondary); padding: 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; }
         .address-card.completed .btn-done { background: var(--secondary); color: white; }
-
-        /* Refresh Button */
-        .reset-btn { display: block; width: 90%; margin: 20px auto; padding: 12px; border: none; background: #95a5a6; color: white; border-radius: 8px; font-weight: bold; }
+        
+        .reset-btn { display: block; width: 90%; margin: 20px auto; padding: 15px; border: none; background: #95a5a6; color: white; border-radius: 8px; font-weight: bold; font-size: 14px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h2>🥮 Kawili Delivery App</h2>
-        <p id="progress-text">Loading route...</p>
+        <h2 style="margin:0;">🥮 Delivery Optimizer Pro</h2>
+        <p style="margin:5px 0 0; font-size:13px; opacity:0.9;">Espoo → Myyrmäki → Helsinki → Porvoo</p>
     </div>
+
+    <a id="full-map-btn" href="#" target="_blank" class="map-banner">
+        📍 View All 42 Points on Map
+    </a>
 
     <div class="stats">
         <span>TOTAL: <span id="total-count">0</span></span>
         <span style="color: var(--secondary);">DONE: <span id="done-count">0</span></span>
     </div>
 
-    <div class="container" id="delivery-list"></div>
-
+    <div class="container" id="list"></div>
     <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
 
     <script>
-        const routeSequence = [
-            { city: 'Espoo', addr: 'Koivuhovi, Espoo' },
-            { city: 'Kirkkonummi', addr: 'Opistotie 21, 02550 Evitskog' },
-            { city: 'Espoo', addr: 'Ruorikuja 2 D 47, Espoo 02320' },
-            { city: 'Espoo', addr: 'Elsankuja 2 C 22, Espoo' },
-            { city: 'Espoo', addr: 'Maakirjantie 2 C 72, Espoo' },
-            { city: 'Espoo', addr: 'Sinettikuja 3A 8, Espoo' },
-            { city: 'Espoo', addr: 'Joupinmäenrinne 4A, Espoo' },
-            { city: 'Espoo', addr: 'Itsehallintotie 1C 62, Espoo' },
-            { city: 'Espoo', addr: 'Kilonrinne 10 F, Espoo' },
-            { city: 'Espoo', addr: 'Servin Maijan tie 6G, Espoo' },
-            { city: 'Vantaa', addr: 'Iskospolku 2 c, Vantaa' },
-            { city: 'Vantaa', addr: 'Laajakorvenkuja 10 F 40, Vantaa' },
-            { city: 'Vantaa', addr: 'Laajakorvenkuja 8A, 8, Vantaa' },
-            { city: 'Vantaa', addr: 'Zirkonipolku 2D, Vantaa' },
-            { city: 'Vantaa', addr: 'Keimolankaarre 5A, Vantaa' },
-            { city: 'Vantaa', addr: 'Maauuninkuja 6 D, Vantaa' },
-            { city: 'Vantaa', addr: 'Lidl Koivukylä, Vantaa' },
-            { city: 'Vantaa', addr: 'Rasinkatu 13D 030, Vantaa' },
-            { city: 'Vantaa', addr: 'Seljapolku 7A, 13, Vantaa' },
-            { city: 'Vantaa', addr: 'Tähkäkuja 5, Vantaa' },
-            { city: 'Vantaa', addr: 'Akanapolku 2J, 173, Vantaa' },
-            { city: 'Vantaa', addr: 'Raudikkokuja 5b 68, Vantaa' },
-            { city: 'Helsinki', addr: 'Hiomotie 44 A 21, Helsinki' },
-            { city: 'Helsinki', addr: 'Kitarakuja 3 A, Helsinki' },
-            { city: 'Helsinki', addr: 'Juustenintie 3 J, Helsinki' },
-            { city: 'Helsinki', addr: 'Peltomyyränkuja 2 C9, Helsinki' },
-            { city: 'Helsinki', addr: 'Viulutie 7B, Helsinki' },
-            { city: 'Helsinki', addr: 'Peltokylantie 3, Helsinki' },
-            { city: 'Helsinki', addr: 'Siltapellonkuja 2, Helsinki' },
-            { city: 'Helsinki', addr: 'Salpausseläntie 12-16, Helsinki' },
-            { city: 'Helsinki', addr: 'Kiillekuja 3A3, Helsinki' },
-            { city: 'Helsinki', addr: 'Tilanhoitajaankaari 11 A, Helsinki' },
-            { city: 'Helsinki', addr: 'Tukkitie 18 C, Helsinki' },
-            { city: 'Helsinki', addr: 'Linnoituksentie 10, Helsinki' },
-            { city: 'Helsinki', addr: 'Torikatu 4 A, Helsinki' },
-            { city: 'Helsinki', addr: 'Välimerenkatu 9B, Helsinki' },
-            { city: 'Helsinki', addr: 'Haukilahdenkuja 15 C, Helsinki' },
-            { city: 'Helsinki', addr: 'Asiakkaankatu 6A, Helsinki' },
-            { city: 'Helsinki', addr: 'Metropolia Uni, Helsinki' },
-            { city: 'Helsinki', addr: 'Rastilantie 3B 34, Helsinki' },
-            { city: 'Helsinki', addr: 'Kontulankari 3 C, Helsinki' },
-            { city: 'Porvoo', addr: 'Jousitie 10 F, Porvoo' }
+        // Logically Ordered Delivery Data
+        const route = [
+            { zone: 'Espoo & West', city: 'Evitskog', addr: 'Opistotie 21, 02550 Evitskog' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Ruorikuja 2 D 47, 02320 Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Elsankuja 2 C 22, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Maakirjantie 2 C 72, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Sinettikuja 3A 8, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Koivuhovi, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Joupinmäenrinne 4A, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Itsehallintotie 1C 62, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Kilonrinne 10 F, Espoo' },
+            { zone: 'Espoo & West', city: 'Espoo', addr: 'Servin Maijan tie 6G, Espoo' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Iskospolku 2 c, Vantaa' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Laajakorvenkuja 10 F 40, Vantaa' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Laajakorvenkuja 8A, 8, Vantaa' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Keimolankaarre 5A, Vantaa' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Zirkonipolku 2D, Vantaa' },
+            { zone: 'Myyrmäki / Vantaa West', city: 'Vantaa', addr: 'Maauuninkuja 6 D, Vantaa' },
+            { zone: 'Helsinki West & North', city: 'Helsinki', addr: 'Hiomotie 44 A 21, Helsinki' },
+            { zone: 'Helsinki West & North', city: 'Helsinki', addr: 'Kitarakuja 3 A, Helsinki' },
+            { zone: 'Helsinki West & North', city: 'Helsinki', addr: 'Juustenintie 3 J, Helsinki' },
+            { zone: 'Helsinki West & North', city: 'Helsinki', addr: 'Peltomyyränkuja 2 C9, Helsinki' },
+            { zone: 'Helsinki West & North', city: 'Helsinki', addr: 'Viulutie 7B, Helsinki' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Lidl Koivukylä, Vantaa' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Rasinkatu 13D 030, Vantaa' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Seljapolku 7A, 13, Vantaa' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Tähkäkuja 5, Vantaa' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Akanapolku 2J, 173, Vantaa' },
+            { zone: 'Koivukylä / Vantaa East', city: 'Vantaa', addr: 'Raudikkokuja 5b 68, Vantaa' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Peltokylantie 3, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Siltapellonkuja 2, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Salpausseläntie 12-16, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Kiillekuja 3A3, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Tilanhoitajaankaari 11 A, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Tukkitie 18 C, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Linnoituksentie 10, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Torikatu 4 A, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Välimerenkatu 9B, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Haukilahdenkuja 15 C, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Metropolia Uni, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Asiakkaankatu 6A, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Rastilantie 3B 34, Helsinki' },
+            { zone: 'Helsinki Central & East', city: 'Helsinki', addr: 'Kontulankari 3 C, Helsinki' },
+            { zone: 'Final Destination', city: 'Porvoo', addr: 'Jousitie 10 F, Porvoo' }
         ];
 
         function updateStats() {
-            const total = routeSequence.length;
-            const completed = document.querySelectorAll('.address-card.completed').length;
+            const total = route.length;
+            const done = document.querySelectorAll('.address-card.completed').length;
             document.getElementById('total-count').innerText = total;
-            document.getElementById('done-count').innerText = completed;
-            document.getElementById('progress-text').innerText = `Progress: ${completed} / ${total}`;
+            document.getElementById('done-count').innerText = done;
         }
 
         function toggleDone(btn) {
-            const card = btn.parentElement.parentElement;
+            const card = btn.closest('.address-card');
             card.classList.toggle('completed');
             btn.innerText = card.classList.contains('completed') ? '✓ DONE' : 'MARK DONE';
-            
-            // Save state to LocalStorage
-            const index = card.getAttribute('data-index');
-            localStorage.setItem('delivery-'+index, card.classList.contains('completed'));
+            localStorage.setItem('delivery-pro-'+card.dataset.index, card.classList.contains('completed'));
             updateStats();
         }
 
         function resetProgress() {
-            if(confirm("Are you sure you want to reset all progress?")) {
-                localStorage.clear();
+            if(confirm("Are you sure? This will clear all checked items.")) {
+                Object.keys(localStorage).forEach(k => { if(k.startsWith('delivery-pro-')) localStorage.removeItem(k); });
                 location.reload();
             }
         }
 
-        const listContainer = document.getElementById('delivery-list');
-        routeSequence.forEach((item, index) => {
-            const isDone = localStorage.getItem('delivery-'+index) === 'true';
+        // Generate Multi-Point Google Maps Link
+        const mapUrl = "https://www.google.com/maps/dir/" + route.map(r => encodeURIComponent(r.addr)).join('/');
+        document.getElementById('full-map-btn').href = mapUrl;
+
+        const container = document.getElementById('list');
+        let currentZone = "";
+
+        route.forEach((item, index) => {
+            if (item.zone && item.zone !== currentZone) {
+                currentZone = item.zone;
+                const zh = document.createElement('div');
+                zh.className = 'section-header';
+                zh.innerText = currentZone;
+                container.appendChild(zh);
+            }
+
+            const isDone = localStorage.getItem('delivery-pro-'+index) === 'true';
             const card = document.createElement('div');
             card.className = `address-card ${isDone ? 'completed' : ''}`;
-            card.setAttribute('data-index', index);
-            
-            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.addr)}`;
-            
+            card.dataset.index = index;
             card.innerHTML = `
-                <div class="sequence-number">${index + 1}</div>
+                <div class="num">${index + 1}</div>
                 <div class="address-detail">
-                    <div class="city-tag">${item.city}</div>
                     <div class="address-text">${item.addr}</div>
                 </div>
                 <div class="action-btns">
-                    <a href="${mapsUrl}" target="_blank" class="btn-go">MAPS</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.addr)}" target="_blank" class="btn-go">GO</a>
                     <button class="btn-done" onclick="toggleDone(this)">${isDone ? '✓ DONE' : 'MARK DONE'}</button>
                 </div>
             `;
-            listContainer.appendChild(card);
+            container.appendChild(card);
         });
-
         updateStats();
     </script>
 </body>
